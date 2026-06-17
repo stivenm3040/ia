@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 IA Autónoma - Panel de Control</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container-main">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-glow"></div>
+                    <i class="fas fa-brain"></i>
+                    <span class="logo-text">IA AUTÓNOMA</span>
+                </div>
+                <nav class="nav">
+                    <button class="nav-btn" data-section="dashboard">
+                        <i class="fas fa-chart-line"></i> Dashboard
+                    </button>
+                    <button class="nav-btn" data-section="chatbot">
+                        <i class="fas fa-comments"></i> Chatbot
+                    </button>
+                    <button class="nav-btn" data-section="scraper">
+                        <i class="fas fa-spider"></i> Web Scraper
+                    </button>
+                    <button class="nav-btn" data-section="tasks">
+                        <i class="fas fa-tasks"></i> Tareas
+                    </button>
+                    <button class="nav-btn" data-section="automation">
+                        <i class="fas fa-cogs"></i> Automatización
+                    </button>
+                </nav>
+                <div class="header-right">
+                    <button class="toggle-theme" id="toggleTheme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="profile-btn">
+                        <i class="fas fa-user-circle"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section class="section active" id="dashboard">
+                <div class="section-header">
+                    <h1>🎯 Panel de Control</h1>
+                    <p>Estado en tiempo real de tu IA autónoma</p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-plug"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Estado</h3>
+                            <p class="stat-value">🟢 Activo</p>
+                            <span class="stat-label">Operativo al 100%</span>
+                        </div>
+                        <div class="stat-pulse"></div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Tiempo Activo</h3>
+                            <p class="stat-value">2h 45m</p>
+                            <span class="stat-label">Sesión actual</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Velocidad</h3>
+                            <p class="stat-value">98.5%</p>
+                            <span class="stat-label">Rendimiento óptimo</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Conexión</h3>
+                            <p class="stat-value">Estable</p>
+                            <span class="stat-label">Latencia: 12ms</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Chart -->
+                <div class="chart-container">
+                    <div class="chart-card">
+                        <h2>📊 Rendimiento</h2>
+                        <div class="progress-item">
+                            <label>CPU</label>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                            <span class="progress-value">65%</span>
+                        </div>
+                        <div class="progress-item">
+                            <label>Memoria</label>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 48%"></div>
+                            </div>
+                            <span class="progress-value">48%</span>
+                        </div>
+                        <div class="progress-item">
+                            <label>Almacenamiento</label>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 32%"></div>
+                            </div>
+                            <span class="progress-value">32%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chatbot Section -->
+            <section class="section" id="chatbot">
+                <div class="section-header">
+                    <h1>💬 Chatbot Conversacional</h1>
+                    <p>Conversa con tu IA en tiempo real</p>
+                </div>
+
+                <div class="chatbot-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot-message">
+                            <div class="message-avatar">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="message-content">
+                                <p>¡Hola! Soy tu asistente de IA. ¿En qué puedo ayudarte hoy?</p>
+                                <span class="message-time">Ahora</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <div class="input-wrapper">
+                            <input type="text" id="chatInput" placeholder="Escribe tu pregunta aquí..." class="chat-input">
+                            <button class="send-btn" id="sendBtn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="chat-suggestions">
+                            <button class="suggestion-btn">¿Qué puedes hacer?</button>
+                            <button class="suggestion-btn">Buscar información</button>
+                            <button class="suggestion-btn">Crear tarea</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Web Scraper Section -->
+            <section class="section" id="scraper">
+                <div class="section-header">
+                    <h1>🔍 Web Scraper Inteligente</h1>
+                    <p>Busca y extrae información de internet</p>
+                </div>
+
+                <div class="scraper-container">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="¿Qué deseas buscar?" class="search-input">
+                        <button class="search-btn">
+                            <i class="fas fa-search"></i> Buscar
+                        </button>
+                    </div>
+
+                    <div class="results-container" id="resultsContainer">
+                        <div class="result-item">
+                            <div class="result-header">
+                                <h3>🚀 Python - Guía Completa</h3>
+                                <span class="result-source">python.org</span>
+                            </div>
+                            <p>Aprende Python desde cero con nuestra guía interactiva. Covers fundamentals, libraries, and advanced topics...</p>
+                            <div class="result-footer">
+                                <a href="#" class="result-link">Ver más →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks Section -->
+            <section class="section" id="tasks">
+                <div class="section-header">
+                    <h1>✅ Gestor de Tareas</h1>
+                    <p>Organiza y gestiona tus tareas diarias</p>
+                </div>
+
+                <div class="tasks-container">
+                    <div class="add-task-box">
+                        <input type="text" id="taskInput" placeholder="Agregar nueva tarea..." class="task-input">
+                        <select id="prioritySelect" class="priority-select">
+                            <option value="baja">Baja</option>
+                            <option value="media" selected>Media</option>
+                            <option value="alta">Alta</option>
+                        </select>
+                        <button class="add-task-btn">
+                            <i class="fas fa-plus"></i> Agregar
+                        </button>
+                    </div>
+
+                    <div class="tasks-list" id="tasksList">
+                        <div class="task-item high-priority">
+                            <div class="task-checkbox">
+                                <input type="checkbox" id="task1">
+                                <label for="task1"></label>
+                            </div>
+                            <div class="task-content">
+                                <h4>Completar proyecto IA</h4>
+                                <p>Terminar el módulo de autenticación</p>
+                            </div>
+                            <div class="task-actions">
+                                <button class="task-btn edit-btn"><i class="fas fa-edit"></i></button>
+                                <button class="task-btn delete-btn"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Automation Section -->
+            <section class="section" id="automation">
+                <div class="section-header">
+                    <h1>⚙️ Sistema de Automatización</h1>
+                    <p>Crea y gestiona flujos de trabajo automáticos</p>
+                </div>
+
+                <div class="automation-container">
+                    <div class="workflow-grid">
+                        <div class="workflow-card">
+                            <div class="workflow-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <h3>Búsqueda Web</h3>
+                            <p>Automatizar búsquedas en internet</p>
+                            <div class="workflow-status active">
+                                <span class="status-dot"></span> Activo
+                            </div>
+                        </div>
+
+                        <div class="workflow-card">
+                            <div class="workflow-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <h3>Notificaciones</h3>
+                            <p>Enviar alertas automáticas</p>
+                            <div class="workflow-status">
+                                <span class="status-dot"></span> Inactivo
+                            </div>
+                        </div>
+
+                        <div class="workflow-card">
+                            <div class="workflow-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <h3>Datos</h3>
+                            <p>Procesar y analizar datos</p>
+                            <div class="workflow-status active">
+                                <span class="status-dot"></span> Activo
+                            </div>
+                        </div>
+
+                        <div class="workflow-card">
+                            <div class="workflow-icon">
+                                <i class="fas fa-plus"></i>
+                            </div>
+                            <h3>Nuevo Flujo</h3>
+                            <p>Crear nuevo flujo de automatización</p>
+                            <button class="create-workflow-btn">Crear</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Floating Action Button -->
+    <div class="fab">
+        <button class="fab-main">
+            <i class="fas fa-magic"></i>
+        </button>
+        <div class="fab-menu">
+            <button class="fab-item" title="Chat">
+                <i class="fas fa-comments"></i>
+            </button>
+            <button class="fab-item" title="Buscar">
+                <i class="fas fa-search"></i>
+            </button>
+            <button class="fab-item" title="Tarea">
+                <i class="fas fa-plus"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
